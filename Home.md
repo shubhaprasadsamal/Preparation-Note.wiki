@@ -15,3 +15,10 @@ Welcome to the Preparation-Note wiki!
 - validate a parquet file by below code
 
 **hadoop parquet.tools.Main meta /user/root/exam/question_6/newJsonAvroPy/AnsParquet/part-r-00000-a3df5869-87e1-4b2e-93d5-16d6373caebf.snappy.parquet
+
+- Tried to read a text file and trying to save it into Hive DB called SSS with a table called customers2 in parquet snappy format and below is the code that used to achieve:
+
+val a = sc.textFile()
+val b = a.map(split).map(df).toDF()
+set compression to snappy
+b.write.format("parquet").saveAsTable("customers")
